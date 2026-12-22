@@ -1,0 +1,59 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type DetailSetoranGraphType {
+  beratKg: Float!
+  id: String!
+  jenisSampah: JenisSampahGraphType
+  poinPerKgSnapshot: Int!
+  totalPoin: Int!
+}
+
+type HadiahGraphType {
+  namaHadiah: String!
+}
+
+type JenisSampahGraphType {
+  namaSampah: String!
+}
+
+type NasabahGraphType {
+  alamat: String
+  id: String!
+  nama: String!
+  noHp: String
+}
+
+type NasabahLengkapGraphType {
+  nasabah: NasabahGraphType!
+  penukaran: [PenukaranGraphType!]!
+  setoran: [SetoranGraphType!]!
+  wallet: WalletGraphType
+}
+
+type PenukaranGraphType {
+  hadiah: HadiahGraphType
+  id: String!
+  jumlah: Int!
+  poinPerItemSnapshot: Int!
+  status: String!
+  tanggalPenukaran: String!
+  totalPoin: Int!
+}
+
+type Query {
+  nasabahLengkap(id: String!): NasabahLengkapGraphType
+}
+
+type SetoranGraphType {
+  detailSetoran: [DetailSetoranGraphType!]!
+  id: String!
+  status: String!
+  tanggalSetoran: String!
+  totalPoin: Int!
+}
+
+type WalletGraphType {
+  saldoPoin: Int!
+}

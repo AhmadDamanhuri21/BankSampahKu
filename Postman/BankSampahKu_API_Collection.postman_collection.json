@@ -1,0 +1,1226 @@
+{
+  "info": {
+    "_postman_id": "b4e9a14c-79b2-4c11-99a5-banksampahku",
+    "name": "BankSampahKu API - V1 & V2",
+    "description": "Kumpulan endpoint REST BankSampahKu berdasarkan rute yang telah diuji melalui Postman. Atur collection variables base_url, nasabah_token, dan admin_token. Password dan JWT tidak disimpan. Permintaan yang mengubah data diberi label JANGAN KIRIM ULANG karena merupakan skenario uji yang sudah pernah dijalankan pada database proyek.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3001",
+      "type": "string"
+    },
+    {
+      "key": "nasabah_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "admin_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "nasabah_daman_id",
+      "value": "f94a5c52-8dcd-4234-a4e8-d41a9756e3d0",
+      "type": "string"
+    },
+    {
+      "key": "nasabah_andi_id",
+      "value": "27877e02-bbe4-49ab-b02e-dd279554f343",
+      "type": "string"
+    },
+    {
+      "key": "jenis_plastik_id",
+      "value": "aecc501f-a606-4494-b8a8-5a7ba2c677da",
+      "type": "string"
+    },
+    {
+      "key": "jenis_logam_test_id",
+      "value": "c4a4c47e-ee36-4657-b10a-b3fe82863d28",
+      "type": "string"
+    },
+    {
+      "key": "hadiah_buku_id",
+      "value": "79927ea2-1215-4e4f-a6d7-beb2d3156a1f",
+      "type": "string"
+    },
+    {
+      "key": "hadiah_uji_id",
+      "value": "e6a1cd11-c089-4963-86dd-030e360551c8",
+      "type": "string"
+    },
+    {
+      "key": "setoran_daman_approved_id",
+      "value": "d6986133-b89a-403f-a848-42b78b579954",
+      "type": "string"
+    },
+    {
+      "key": "setoran_andi_approved_id",
+      "value": "4514a582-1d0c-4b7a-8f7e-577ad1a70615",
+      "type": "string"
+    },
+    {
+      "key": "setoran_daman_pending_id",
+      "value": "efd49106-da8c-4214-a665-c75ba01ac56e",
+      "type": "string"
+    },
+    {
+      "key": "penukaran_daman_completed_id",
+      "value": "1f8d4caa-d293-4a15-9d32-168955355739",
+      "type": "string"
+    },
+    {
+      "key": "penukaran_daman_rejected_id",
+      "value": "2b87322c-ebc7-40d5-9381-5d2c25df8199",
+      "type": "string"
+    },
+    {
+      "key": "penukaran_andi_completed_id",
+      "value": "61b10cb7-8cb3-4532-ad3b-cc9054bf155d",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "V1 - NASABAH",
+      "item": [
+        {
+          "name": "Login NASABAH V1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/auth/login",
+            "description": "Isi password akun NASABAH sebelum mengirim. Salin accessToken ke collection variable nasabah_token.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"daman@gmail.com\",\n  \"password\": \"ISI_PASSWORD_NASABAH\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Profil saya",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/nasabah/me",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{nasabah_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daftar jenis sampah",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/jenis-sampah",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{nasabah_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daftar hadiah",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/hadiah",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{nasabah_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daftar setoran saya",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/setoran",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{nasabah_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail setoran saya",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/setoran/{{setoran_daman_approved_id}}",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{nasabah_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daftar penukaran saya",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/penukaran",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{nasabah_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail penukaran saya",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/penukaran/{{penukaran_daman_completed_id}}",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{nasabah_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Komposisi data lengkap saya",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/nasabah/{{nasabah_daman_id}}/lengkap",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{nasabah_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "NEGATIF - Detail penukaran milik nasabah lain (harus 403)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/penukaran/{{penukaran_andi_completed_id}}",
+            "description": "Skenario keamanan yang sudah diuji. Diharapkan HTTP 403 Forbidden.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{nasabah_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "NEGATIF - NASABAH menambah jenis sampah (harus 403)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/jenis-sampah",
+            "description": "Skenario RBAC. Diharapkan HTTP 403. Jangan kirim ulang kecuali memang mengulang pengujian.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{nasabah_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"namaSampah\": \"Logam Uji Role\",\n  \"poinPerKg\": 150\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "V1 - ADMIN_PETUGAS",
+      "item": [
+        {
+          "name": "Login ADMIN_PETUGAS V1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/auth/login",
+            "description": "Isi password akun ADMIN_PETUGAS sebelum mengirim. Salin accessToken ke collection variable admin_token.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@banksampahku.local\",\n  \"password\": \"ISI_PASSWORD_ADMIN\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Daftar semua setoran",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/setoran",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail setoran nasabah lain",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/setoran/{{setoran_andi_approved_id}}",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daftar jenis sampah",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/jenis-sampah",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daftar hadiah",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/hadiah",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daftar semua penukaran",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/penukaran",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Komposisi data lengkap nasabah Daman",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/nasabah/{{nasabah_daman_id}}/lengkap",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Komposisi data lengkap nasabah Andi",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/nasabah/{{nasabah_andi_id}}/lengkap",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "NEGATIF - ADMIN akses profil NASABAH /me (diharapkan 403)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/nasabah/me",
+            "description": "Skenario pembatasan akses yang sudah diuji. Diharapkan HTTP 403 Forbidden.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "V2 - NASABAH",
+      "item": [
+        {
+          "name": "Login NASABAH V2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v2/auth/login",
+            "description": "Isi password akun NASABAH sebelum mengirim. Salin accessToken ke collection variable nasabah_token.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"daman@gmail.com\",\n  \"password\": \"ISI_PASSWORD_NASABAH\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Profil saya",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v2/nasabah/me",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{nasabah_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daftar jenis sampah",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v2/jenis-sampah",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{nasabah_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daftar hadiah",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v2/hadiah",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{nasabah_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daftar setoran saya",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v2/setoran",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{nasabah_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail setoran saya",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v2/setoran/{{setoran_daman_approved_id}}",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{nasabah_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daftar penukaran saya",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v2/penukaran",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{nasabah_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail penukaran saya",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v2/penukaran/{{penukaran_daman_completed_id}}",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{nasabah_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Komposisi data lengkap saya",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v2/nasabah/{{nasabah_daman_id}}/lengkap",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{nasabah_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "NEGATIF - Detail penukaran milik nasabah lain (harus 403)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v2/penukaran/{{penukaran_andi_completed_id}}",
+            "description": "Skenario ownership authorization yang sudah diuji. Diharapkan HTTP 403 Forbidden.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{nasabah_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "NEGATIF - NASABAH menambah jenis sampah (harus 403)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v2/jenis-sampah",
+            "description": "Skenario RBAC. Diharapkan HTTP 403. Jangan kirim ulang kecuali memang mengulang pengujian.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{nasabah_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"namaSampah\": \"Logam Uji Role\",\n  \"poinPerKg\": 150\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "V2 - ADMIN_PETUGAS",
+      "item": [
+        {
+          "name": "Login ADMIN_PETUGAS V2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v2/auth/login",
+            "description": "Isi password akun ADMIN_PETUGAS sebelum mengirim. Salin accessToken ke collection variable admin_token.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@banksampahku.local\",\n  \"password\": \"ISI_PASSWORD_ADMIN\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Daftar semua jenis sampah",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v2/jenis-sampah",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail jenis sampah Logam uji",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v2/jenis-sampah/{{jenis_logam_test_id}}",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "JANGAN KIRIM ULANG - Tambah jenis sampah",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v2/jenis-sampah",
+            "description": "Mutasi data: skenario create sudah pernah diuji. Jangan kirim ulang pada database final.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"namaSampah\": \"Logam\",\n  \"poinPerKg\": 150\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "JANGAN KIRIM ULANG - Update jenis sampah",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v2/jenis-sampah/{{jenis_logam_test_id}}",
+            "description": "Mutasi data: skenario update sudah pernah diuji. Jangan kirim ulang pada database final.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"namaSampah\": \"Logam\",\n  \"poinPerKg\": 160\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "JANGAN KIRIM ULANG - Nonaktifkan jenis sampah",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/api/v2/jenis-sampah/{{jenis_logam_test_id}}",
+            "description": "Mutasi data: skenario soft delete sudah pernah diuji. Jangan kirim ulang pada database final.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daftar semua setoran",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v2/setoran",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail setoran Andi",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v2/setoran/{{setoran_andi_approved_id}}",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daftar hadiah",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v2/hadiah",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail hadiah Buku Tulis",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v2/hadiah/{{hadiah_buku_id}}",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "JANGAN KIRIM ULANG - Tambah hadiah uji",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v2/hadiah",
+            "description": "Mutasi data: hadiah uji pernah dibuat dan kemudian dihapus. Jangan kirim ulang pada database final.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"namaHadiah\": \"Penghapus Uji Coba\",\n  \"deskripsi\": \"Hadiah khusus pengujian API V2\",\n  \"poinDibutuhkan\": 50,\n  \"stok\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "JANGAN KIRIM ULANG - Update hadiah uji",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v2/hadiah/{{hadiah_uji_id}}",
+            "description": "Mutasi data: skenario update sudah diuji. Jangan kirim ulang pada database final.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"namaHadiah\": \"Penghapus Uji Coba Updated\",\n  \"deskripsi\": \"Hadiah pengujian API V2 yang telah diperbarui\",\n  \"poinDibutuhkan\": 60,\n  \"stok\": 8\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "JANGAN KIRIM ULANG - Hapus hadiah uji",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/api/v2/hadiah/{{hadiah_uji_id}}",
+            "description": "Mutasi data: skenario delete sudah diuji. Jangan kirim ulang pada database final.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daftar semua penukaran",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v2/penukaran",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail penukaran Andi",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v2/penukaran/{{penukaran_andi_completed_id}}",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Komposisi data lengkap Daman",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v2/nasabah/{{nasabah_daman_id}}/lengkap",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Komposisi data lengkap Andi",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v2/nasabah/{{nasabah_andi_id}}/lengkap",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "NEGATIF - ADMIN akses profil NASABAH /me (diharapkan 403)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v2/nasabah/me",
+            "description": "Skenario pembatasan akses yang sudah diuji. Diharapkan HTTP 403 Forbidden.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "JANGAN KIRIM ULANG - Approval setoran Andi",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": "{{base_url}}/api/v2/setoran/{{setoran_andi_approved_id}}/approve",
+            "description": "Mutasi status dan kredit poin. Setoran ini sudah APPROVED; jangan kirim ulang.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "JANGAN KIRIM ULANG - Approval penukaran Andi",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{base_url}}/api/v2/penukaran/{{penukaran_andi_completed_id}}/approve",
+            "description": "Mutasi status, saldo, dan stok. Transaksi ini sudah melewati approval; jangan kirim ulang.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "JANGAN KIRIM ULANG - Complete penukaran Andi",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{base_url}}/api/v2/penukaran/{{penukaran_andi_completed_id}}/complete",
+            "description": "Mutasi status. Transaksi ini sudah COMPLETED; jangan kirim ulang.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "JANGAN KIRIM ULANG - Reject penukaran Daman",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{base_url}}/api/v2/penukaran/{{penukaran_daman_rejected_id}}/reject",
+            "description": "Mutasi status. Transaksi ini sudah REJECTED; jangan kirim ulang.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

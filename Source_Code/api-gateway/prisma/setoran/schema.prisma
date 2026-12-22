@@ -1,0 +1,55 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../../apps/service-setoran/src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum StatusSetoran {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model JenisSampah {
+  id        String   @id @default(uuid()) @db.Char(36)
+  namaSampah String  @map("nama_sampah") @db.VarChar(100)
+  poinPerKg Int      @map("poin_per_kg")
+  aktif     Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+
+  detailSetoran DetailSetoran[]
+
+  @@map("jenis_sampah")
+}
+
+model Setoran {
+  id            String        @id @default(uuid()) @db.Char(36)
+  nasabahId     String        @map("nasabah_id") @db.Char(36)
+  petugasId     String        @map("petugas_id") @db.Char(36)
+  tanggalSetoran DateTime     @default(now()) @map("tanggal_setoran") @db.DateTime(3)
+  totalPoin     Int           @default(0) @map("total_poin")
+  status        StatusSetoran @default(PENDING)
+  createdAt     DateTime      @default(now()) @map("created_at") @db.DateTime(3)
+
+  detailSetoran DetailSetoran[]
+
+  @@map("setoran")
+}
+
+model DetailSetoran {
+  id                 String   @id @default(uuid()) @db.Char(36)
+  setoranId          String   @map("setoran_id") @db.Char(36)
+  jenisSampahId      String   @map("jenis_sampah_id") @db.Char(36)
+  beratKg            Decimal  @map("berat_kg") @db.Decimal(10, 3)
+  poinPerKgSnapshot  Int      @map("poin_per_kg_snapshot")
+  totalPoin          Int      @map("total_poin")
+
+  setoran     Setoran    @relation(fields: [setoranId], references: [id])
+  jenisSampah JenisSampah @relation(fields: [jenisSampahId], references: [id])
+
+  @@map("detail_setoran")
+}

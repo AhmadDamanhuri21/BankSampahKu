@@ -1,0 +1,46 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../../apps/service-penukaran/src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum StatusPenukaran {
+  PENDING
+  APPROVED
+  REJECTED
+  COMPLETED
+}
+
+model Hadiah {
+  id             String   @id @default(uuid()) @db.Char(36)
+  namaHadiah     String   @map("nama_hadiah") @db.VarChar(100)
+  deskripsi      String?  @db.Text
+  poinDibutuhkan Int      @map("poin_dibutuhkan")
+  stok           Int      @default(0)
+  aktif          Boolean  @default(true)
+  createdAt      DateTime @default(now()) @map("created_at") @db.DateTime(3)
+
+  penukaran Penukaran[]
+
+  @@map("hadiah")
+}
+
+model Penukaran {
+  id                   String           @id @default(uuid()) @db.Char(36)
+  nasabahId            String           @map("nasabah_id") @db.Char(36)
+  hadiahId             String           @map("hadiah_id") @db.Char(36)
+  jumlah               Int              @default(1)
+  poinPerItemSnapshot  Int              @map("poin_per_item_snapshot")
+  totalPoin            Int              @map("total_poin")
+  status               StatusPenukaran  @default(PENDING)
+  tanggalPenukaran     DateTime         @default(now()) @map("tanggal_penukaran") @db.DateTime(3)
+  updatedAt            DateTime         @updatedAt @map("updated_at") @db.DateTime(3)
+
+  hadiah Hadiah @relation(fields: [hadiahId], references: [id])
+
+  @@map("penukaran")
+}

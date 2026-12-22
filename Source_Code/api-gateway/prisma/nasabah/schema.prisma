@@ -1,0 +1,82 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../../apps/service-nasabah/src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+
+datasource db {
+  provider = "mysql"
+}
+
+enum Role {
+  ADMIN_PETUGAS
+  NASABAH
+}
+
+enum JenisTransaksi {
+  MASUK
+  KELUAR
+}
+
+enum ReferenceType {
+  SETORAN
+  PENUKARAN
+}
+
+model User {
+  id           String   @id @default(uuid()) @db.Char(36)
+  email        String   @unique @db.VarChar(150)
+  passwordHash String   @map("password_hash") @db.VarChar(255)
+  role         Role     @default(NASABAH)
+  createdAt    DateTime @default(now()) @map("created_at") @db.DateTime(3)
+
+  nasabah Nasabah?
+
+  @@map("users")
+}
+
+
+model Nasabah {
+  id        String    @id @default(uuid()) @db.Char(36)
+  userId    String    @unique @map("user_id") @db.Char(36)
+  nama      String    @db.VarChar(150)
+  alamat    String    @db.Text
+  noHp      String    @map("no_hp") @db.VarChar(20)
+  createdAt DateTime  @default(now()) @map("created_at") @db.DateTime(3)
+  deletedAt DateTime? @map("deleted_at") @db.DateTime(3)
+
+  user              User               @relation(fields: [userId], references: [id])
+  wallet            PointWallet?
+  pointTransactions PointTransaction[]
+
+  @@index([deletedAt])
+  @@map("nasabah")
+}
+
+model PointWallet {
+  id        String   @id @default(uuid()) @db.Char(36)
+  nasabahId String   @unique @map("nasabah_id") @db.Char(36)
+  saldoPoin Int      @default(0) @map("saldo_poin")
+  updatedAt DateTime @updatedAt @map("updated_at") @db.DateTime(3)
+
+  nasabah Nasabah @relation(fields: [nasabahId], references: [id])
+
+  @@map("point_wallet")
+}
+
+model PointTransaction {
+  id            String          @id @default(uuid()) @db.Char(36)
+  nasabahId     String          @map("nasabah_id") @db.Char(36)
+  jenisTransaksi JenisTransaksi @map("jenis_transaksi")
+  jumlahPoin    Int             @map("jumlah_poin")
+  referenceType ReferenceType  @map("reference_type")
+  referenceId   String          @map("reference_id") @db.Char(36)
+  keterangan    String?         @db.Text
+  createdAt     DateTime        @default(now()) @map("created_at") @db.DateTime(3)
+
+  nasabah Nasabah @relation(fields: [nasabahId], references: [id])
+
+  @@unique([referenceType, referenceId])
+  @@map("point_transactions")
+}
